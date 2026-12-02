@@ -1,0 +1,4 @@
+?   	github.com/pkz074/goproxy	[no test files]
+ok  	github.com/pkz074/goproxy/benchmark	1.012s [no tests to run]
+ok  	github.com/pkz074/goproxy/internal/proxy	1.031s
+ok  	github.com/pkz074/goproxy/tests	1.088s

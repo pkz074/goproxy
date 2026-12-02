@@ -1,0 +1,298 @@
+File: baseline
+Build ID: 943c76e25f55c060542f49a831da5d2923643eba
+Type: cpu
+Time: 2026-12-02 16:32:30 EST
+Duration: 8s, Total samples = 10.90s (136.23%)
+Showing nodes accounting for 8.04s, 73.76% of 10.90s total
+Dropped 451 nodes (cum <= 0.05s)
+      flat  flat%   sum%        cum   cum%
+     3.18s 29.17% 29.17%      3.18s 29.17%  internal/runtime/syscall/linux.Syscall6
+     0.30s  2.75% 31.93%      0.30s  2.75%  runtime.futex
+     0.22s  2.02% 33.94%      0.44s  4.04%  runtime.tryDeferToSpanScan
+     0.18s  1.65% 35.60%      0.19s  1.74%  internal/sync.(*Mutex).Lock (inline)
+     0.17s  1.56% 37.16%      0.35s  3.21%  runtime.scanblock
+     0.16s  1.47% 38.62%      0.19s  1.74%  runtime.unlock2
+     0.15s  1.38% 40.00%      0.15s  1.38%  internal/runtime/atomic.(*Uint32).CompareAndSwap (inline)
+     0.13s  1.19% 41.19%      0.20s  1.83%  runtime.typePointers.next
+     0.12s  1.10% 42.29%      0.12s  1.10%  runtime.osyield
+     0.12s  1.10% 43.39%      0.26s  2.39%  runtime.pcvalue
+     0.11s  1.01% 44.40%      0.11s  1.01%  runtime.nanotime (inline)
+     0.11s  1.01% 45.41%      0.11s  1.01%  runtime.nextFreeFast (inline)
+     0.11s  1.01% 46.42%      0.11s  1.01%  runtime.spanClass.sizeclass (inline)
+     0.11s  1.01% 47.43%      0.11s  1.01%  runtime.tgkill
+     0.10s  0.92% 48.35%      0.10s  0.92%  runtime.(*mspan).writeHeapBitsSmall
+     0.10s  0.92% 49.27%      0.23s  2.11%  runtime.lock2
+     0.10s  0.92% 50.18%      0.10s  0.92%  runtime.memclrNoHeapPointers
+     0.10s  0.92% 51.10%      0.26s  2.39%  runtime.selectgo
+     0.09s  0.83% 51.93%      0.09s  0.83%  net/textproto.validHeaderFieldByte (inline)
+     0.09s  0.83% 52.75%      0.35s  3.21%  runtime.scanObject
+     0.08s  0.73% 53.49%      0.08s  0.73%  internal/runtime/gc/scan.scanSpanPackedAVX512
+     0.08s  0.73% 54.22%      0.08s  0.73%  internal/sync.(*Mutex).Unlock (inline)
+     0.07s  0.64% 54.86%      0.08s  0.73%  runtime.step
+     0.07s  0.64% 55.50%      0.07s  0.64%  runtime.typePointers.nextFast (inline)
+     0.06s  0.55% 56.06%      0.17s  1.56%  runtime.(*stkframe).getStackMap
+     0.06s  0.55% 56.61%      0.07s  0.64%  runtime.heapArenaOf (inline)
+     0.06s  0.55% 57.16%      0.06s  0.55%  runtime.madvise
+     0.06s  0.55% 57.71%      0.06s  0.55%  runtime.memmove
+     0.06s  0.55% 58.26%      0.06s  0.55%  runtime.procyieldAsm
+     0.05s  0.46% 58.72%      0.14s  1.28%  net/textproto.CanonicalMIMEHeaderKey
+     0.04s  0.37% 59.08%      0.06s  0.55%  internal/runtime/maps.(*Iter).Next
+     0.04s  0.37% 59.45%      0.23s  2.11%  net/http.(*Transport).getConn
+     0.04s  0.37% 59.82%      0.15s  1.38%  net/http.(*chunkWriter).writeHeader
+     0.04s  0.37% 60.18%      0.12s  1.10%  runtime.(*sweepLocked).sweep
+     0.04s  0.37% 60.55%      0.20s  1.83%  runtime.(*unwinder).resolveInternal
+     0.04s  0.37% 60.92%      0.06s  0.55%  runtime.chanrecv
+     0.04s  0.37% 61.28%      0.16s  1.47%  runtime.mallocgcSmallNoscan
+     0.04s  0.37% 61.65%      0.54s  4.95%  runtime.mallocgcSmallScanNoHeader
+     0.04s  0.37% 62.02%      0.84s  7.71%  runtime.newobject
+     0.04s  0.37% 62.39%      0.09s  0.83%  runtime.wbBufFlush1
+     0.03s  0.28% 62.66%      0.09s  0.83%  internal/runtime/maps.(*Map).Delete
+     0.03s  0.28% 62.94%      0.68s  6.24%  net/http.(*Transport).roundTrip
+     0.03s  0.28% 63.21%      0.13s  1.19%  net/http.Header.writeSubset
+     0.03s  0.28% 63.49%      0.17s  1.56%  runtime.chansend
+     0.03s  0.28% 63.76%      0.08s  0.73%  runtime.findObject
+     0.03s  0.28% 64.04%      0.13s  1.19%  runtime.heapSetTypeNoHeader (inline)
+     0.03s  0.28% 64.31%      0.07s  0.64%  runtime.netpoll
+     0.03s  0.28% 64.59%      0.18s  1.65%  runtime.sweepone
+     0.03s  0.28% 64.86%      0.20s  1.83%  runtime.wakep
+     0.02s  0.18% 65.05%      1.67s 15.32%  bufio.(*Writer).Flush
+     0.02s  0.18% 65.23%      0.06s  0.55%  gcWriteBarrier
+     0.02s  0.18% 65.41%      0.11s  1.01%  internal/poll.setDeadlineImpl
+     0.02s  0.18% 65.60%      0.21s  1.93%  net.(*Resolver).resolveAddrList
+     0.02s  0.18% 65.78%      0.39s  3.58%  net.(*netFD).Read
+     0.02s  0.18% 65.96%      1.47s 13.49%  net.(*netFD).Write
+     0.02s  0.18% 66.15%      2.05s 18.81%  net/http.(*Transport).dialConn
+     0.02s  0.18% 66.33%      0.13s  1.19%  net/http.(*Transport).tryPutIdleConn
+     0.02s  0.18% 66.51%      0.53s  4.86%  net/http.(*conn).readRequest
+     0.02s  0.18% 66.70%      0.06s  0.55%  net/http.(*response).WriteHeader
+     0.02s  0.18% 66.88%      1.98s 18.17%  net/http/httputil.(*ReverseProxy).ServeHTTP
+     0.02s  0.18% 67.06%      0.17s  1.56%  runtime.(*mcache).allocLarge
+     0.02s  0.18% 67.25%      0.15s  1.38%  runtime.(*mcache).refill
+     0.02s  0.18% 67.43%      0.13s  1.19%  runtime.casgstatus
+     0.02s  0.18% 67.61%      0.09s  0.83%  runtime.execute
+     0.02s  0.18% 67.80%      0.44s  4.04%  runtime.findRunnable
+     0.02s  0.18% 67.98%      0.06s  0.55%  runtime.funcInfo.entry (inline)
+     0.02s  0.18% 68.17%      0.73s  6.70%  runtime.gcDrain
+     0.02s  0.18% 68.35%      2.10s 19.27%  runtime.mallocgc
+     0.02s  0.18% 68.53%      0.38s  3.49%  runtime.mapassign_faststr
+     0.02s  0.18% 68.72%      0.06s  0.55%  runtime.newproc1
+     0.02s  0.18% 68.90%      0.14s  1.28%  runtime.scanObjectsSmall
+     0.02s  0.18% 69.08%      0.45s  4.13%  runtime.scanSpan
+     0.02s  0.18% 69.27%      0.82s  7.52%  syscall.Connect
+     0.01s 0.092% 69.36%      0.35s  3.21%  bufio.(*Reader).Peek
+     0.01s 0.092% 69.45%      0.34s  3.12%  bufio.(*Reader).fill
+     0.01s 0.092% 69.54%      0.10s  0.92%  context.(*cancelCtx).propagateCancel
+     0.01s 0.092% 69.63%      1.45s 13.30%  internal/poll.(*FD).Write
+     0.01s 0.092% 69.72%      0.10s  0.92%  internal/poll.(*pollDesc).init
+     0.01s 0.092% 69.82%      0.09s  0.83%  internal/poll.runtime_pollOpen
+     0.01s 0.092% 69.91%      0.19s  1.74%  net.(*Resolver).internetAddrList
+     0.01s 0.092% 70.00%      0.50s  4.59%  net.(*conn).Read
+     0.01s 0.092% 70.09%      1.48s 13.58%  net.(*conn).Write
+     0.01s 0.092% 70.18%      0.52s  4.77%  net.(*netFD).Close
+     0.01s 0.092% 70.28%      1.06s  9.72%  net.(*netFD).connect
+     0.01s 0.092% 70.37%      1.33s 12.20%  net.(*sysDialer).doDialTCPProto
+     0.01s 0.092% 70.46%      1.24s 11.38%  net.internetSocket
+     0.01s 0.092% 70.55%      0.69s  6.33%  net/http.(*Transport).RoundTrip
+     0.01s 0.092% 70.64%      1.72s 15.78%  net/http.(*Transport).dial
+     0.01s 0.092% 70.73%      2.16s 19.82%  net/http.(*Transport).dialConnFor
+     0.01s 0.092% 70.83%      2.17s 19.91%  net/http.(*Transport).startDialConnForLocked.func1
+     0.01s 0.092% 70.92%      0.10s  0.92%  net/http.(*bodyEOFSignal).Read
+     0.01s 0.092% 71.01%      0.21s  1.93%  net/http.(*connReader).backgroundRead
+     0.01s 0.092% 71.10%      0.41s  3.76%  net/http.(*persistConn).readResponse
+     0.01s 0.092% 71.19%      0.11s  1.01%  net/http.Header.Clone (inline)
+     0.01s 0.092% 71.28%      0.07s  0.64%  net/http.Header.sortedKeyValues
+     0.01s 0.092% 71.38%      0.87s  7.98%  net/http.checkConnErrorWriter.Write
+     0.01s 0.092% 71.47%      0.63s  5.78%  net/http.persistConnWriter.Write
+     0.01s 0.092% 71.56%      0.09s  0.83%  net/http/httputil.(*ReverseProxy).flushInterval
+     0.01s 0.092% 71.65%      0.07s  0.64%  net/http/httputil.removeHopByHopHeaders
+     0.01s 0.092% 71.74%      0.13s  1.19%  net/textproto.MIMEHeader.Del (inline)
+     0.01s 0.092% 71.83%      0.08s  0.73%  runtime.(*mcentral).uncacheSpan
+     0.01s 0.092% 71.93%      0.11s  1.01%  runtime.(*mheap).allocSpan
+     0.01s 0.092% 72.02%      0.09s  0.83%  runtime.(*spanSet).pop
+     0.01s 0.092% 72.11%      0.07s  0.64%  runtime.(*spanSet).push
+     0.01s 0.092% 72.20%      0.08s  0.73%  runtime.adjustframe
+     0.01s 0.092% 72.29%      0.11s  1.01%  runtime.forEachPInternal
+     0.01s 0.092% 72.39%      0.16s  1.47%  runtime.funcspdelta (inline)
+     0.01s 0.092% 72.48%      0.88s  8.07%  runtime.gcDrainN
+     0.01s 0.092% 72.57%      0.06s  0.55%  runtime.mapassign
+     0.01s 0.092% 72.66%      0.72s  6.61%  runtime.markroot
+     0.01s 0.092% 72.75%      0.35s  3.21%  runtime.newarray
+     0.01s 0.092% 72.84%      0.39s  3.58%  runtime.newstack
+     0.01s 0.092% 72.94%      0.07s  0.64%  runtime.reentersyscall
+     0.01s 0.092% 73.03%      0.20s  1.83%  runtime.scanframeworker
+     0.01s 0.092% 73.12%      0.55s  5.05%  runtime.schedule
+     0.01s 0.092% 73.21%      0.15s  1.38%  runtime.send
+     0.01s 0.092% 73.30%      0.12s  1.10%  runtime.signalM
+     0.01s 0.092% 73.39%      0.08s  0.73%  runtime.slicebytetostring
+     0.01s 0.092% 73.49%      2.56s 23.49%  runtime.systemstack
+     0.01s 0.092% 73.58%      0.20s  1.83%  runtime.unlock (partial-inline)
+     0.01s 0.092% 73.67%      0.06s  0.55%  strings.Cut (inline)
+     0.01s 0.092% 73.76%      0.40s  3.67%  syscall.Close
+         0     0% 73.76%      0.09s  0.83%  bufio.NewReaderSize (inline)
+         0     0% 73.76%      0.06s  0.55%  context.(*cancelCtx).Done
+         0     0% 73.76%      0.07s  0.64%  context.(*cancelCtx).cancel
+         0     0% 73.76%      0.07s  0.64%  context.WithDeadline (inline)
+         0     0% 73.76%      0.07s  0.64%  context.WithDeadlineCause
+         0     0% 73.76%      0.06s  0.55%  context.withCancel (inline)
+         0     0% 73.76%      1.98s 18.17%  github.com/pkz074/goproxy/internal/proxy.(*Proxy).ServeHTTP
+         0     0% 73.76%      0.49s  4.50%  internal/poll.(*FD).Close
+         0     0% 73.76%      0.10s  0.92%  internal/poll.(*FD).Init
+         0     0% 73.76%      0.37s  3.39%  internal/poll.(*FD).Read
+         0     0% 73.76%      0.06s  0.55%  internal/poll.(*FD).SetReadDeadline (inline)
+         0     0% 73.76%      0.07s  0.64%  internal/poll.(*FD).SetsockoptInt
+         0     0% 73.76%      0.51s  4.68%  internal/poll.(*FD).decref
+         0     0% 73.76%      0.49s  4.50%  internal/poll.(*FD).destroy
+         0     0% 73.76%      0.40s  3.67%  internal/poll.(*SysFile).destroy (inline)
+         0     0% 73.76%      0.09s  0.83%  internal/poll.(*pollDesc).close (inline)
+         0     0% 73.76%      1.72s 15.78%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 73.76%      0.09s  0.83%  internal/poll.runtime_pollClose
+         0     0% 73.76%      0.08s  0.73%  internal/runtime/gc/scan.ScanSpanPacked (inline)
+         0     0% 73.76%      0.08s  0.73%  internal/runtime/gc/scan.ScanSpanPackedAVX512
+         0     0% 73.76%      0.35s  3.21%  internal/runtime/maps.(*Map).growToSmall
+         0     0% 73.76%      0.06s  0.55%  internal/runtime/maps.NewMap
+         0     0% 73.76%      0.35s  3.21%  internal/runtime/maps.newGroups (inline)
+         0     0% 73.76%      0.35s  3.21%  internal/runtime/maps.newarray
+         0     0% 73.76%      0.14s  1.28%  internal/runtime/syscall/linux.EpollCtl (inline)
+         0     0% 73.76%      0.07s  0.64%  mime.ParseMediaType
+         0     0% 73.76%      1.71s 15.69%  net.(*Dialer).DialContext
+         0     0% 73.76%      0.08s  0.73%  net.(*Dialer).dialCtx
+         0     0% 73.76%      0.16s  1.47%  net.(*Resolver).lookupIPAddr
+         0     0% 73.76%      0.06s  0.55%  net.(*TCPConn).SetKeepAliveConfig
+         0     0% 73.76%      0.52s  4.77%  net.(*conn).Close
+         0     0% 73.76%      0.06s  0.55%  net.(*conn).SetReadDeadline
+         0     0% 73.76%      0.06s  0.55%  net.(*netFD).SetReadDeadline (inline)
+         0     0% 73.76%      1.11s 10.18%  net.(*netFD).dial
+         0     0% 73.76%      1.33s 12.20%  net.(*sysDialer).dialParallel
+         0     0% 73.76%      1.33s 12.20%  net.(*sysDialer).dialSerial
+         0     0% 73.76%      1.33s 12.20%  net.(*sysDialer).dialSingle
+         0     0% 73.76%      1.33s 12.20%  net.(*sysDialer).dialTCP
+         0     0% 73.76%      1.33s 12.20%  net.(*sysDialer).doDialTCP (inline)
+         0     0% 73.76%      0.08s  0.73%  net.newTCPConn
+         0     0% 73.76%      1.23s 11.28%  net.socket
+         0     0% 73.76%      0.11s  1.01%  net.sysSocket
+         0     0% 73.76%      0.08s  0.73%  net/http.(*Request).Clone
+         0     0% 73.76%      0.35s  3.21%  net/http.(*Request).write
+         0     0% 73.76%      0.06s  0.55%  net/http.(*Transport).prepareTransportCancel.func1
+         0     0% 73.76%      0.08s  0.73%  net/http.(*Transport).putOrCloseIdleConn
+         0     0% 73.76%      0.12s  1.10%  net/http.(*Transport).queueForIdleConn
+         0     0% 73.76%      0.06s  0.55%  net/http.(*bodyEOFSignal).condfn (inline)
+         0     0% 73.76%      0.15s  1.38%  net/http.(*chunkWriter).Write
+         0     0% 73.76%      3.97s 36.42%  net/http.(*conn).serve
+         0     0% 73.76%      0.18s  1.65%  net/http.(*connReader).Read
+         0     0% 73.76%      0.09s  0.83%  net/http.(*connReader).startBackgroundRead
+         0     0% 73.76%      0.15s  1.38%  net/http.(*persistConn).Read
+         0     0% 73.76%      0.54s  4.95%  net/http.(*persistConn).close
+         0     0% 73.76%      0.54s  4.95%  net/http.(*persistConn).closeLocked
+         0     0% 73.76%      1.55s 14.22%  net/http.(*persistConn).readLoop
+         0     0% 73.76%      0.50s  4.59%  net/http.(*persistConn).readLoop.func1
+         0     0% 73.76%      0.11s  1.01%  net/http.(*persistConn).readLoop.func2
+         0     0% 73.76%      0.06s  0.55%  net/http.(*persistConn).readLoop.func4
+         0     0% 73.76%      0.24s  2.20%  net/http.(*persistConn).roundTrip
+         0     0% 73.76%      1.07s  9.82%  net/http.(*persistConn).writeLoop
+         0     0% 73.76%      1.10s 10.09%  net/http.(*response).finishRequest
+         0     0% 73.76%      0.30s  2.75%  net/http.Header.Add (inline)
+         0     0% 73.76%      0.13s  1.19%  net/http.Header.Del (inline)
+         0     0% 73.76%      0.06s  0.55%  net/http.Header.Get (inline)
+         0     0% 73.76%      0.09s  0.83%  net/http.Header.WriteSubset (inline)
+         0     0% 73.76%      0.40s  3.67%  net/http.ReadResponse
+         0     0% 73.76%      0.35s  3.21%  net/http.readRequest
+         0     0% 73.76%      1.98s 18.17%  net/http.serverHandler.ServeHTTP
+         0     0% 73.76%      0.51s  4.68%  net/http/httputil.(*ReverseProxy).copyBuffer
+         0     0% 73.76%      0.51s  4.68%  net/http/httputil.(*ReverseProxy).copyResponse
+         0     0% 73.76%      0.31s  2.84%  net/http/httputil.copyHeader
+         0     0% 73.76%      0.14s  1.28%  net/netip.ParseAddr
+         0     0% 73.76%      0.14s  1.28%  net/netip.parseIPv4
+         0     0% 73.76%      0.34s  3.12%  net/textproto.(*Reader).ReadMIMEHeader (inline)
+         0     0% 73.76%      0.30s  2.75%  net/textproto.MIMEHeader.Add (inline)
+         0     0% 73.76%      0.06s  0.55%  net/textproto.MIMEHeader.Get
+         0     0% 73.76%      0.34s  3.12%  net/textproto.readMIMEHeader
+         0     0% 73.76%      0.17s  1.56%  runtime.(*mcache).nextFree
+         0     0% 73.76%      0.06s  0.55%  runtime.(*mcache).prepareForSweep
+         0     0% 73.76%      0.09s  0.83%  runtime.(*mcentral).cacheSpan
+         0     0% 73.76%      0.15s  1.38%  runtime.(*mheap).alloc
+         0     0% 73.76%      0.15s  1.38%  runtime.(*mheap).alloc.func1
+         0     0% 73.76%      0.07s  0.64%  runtime.(*pageAlloc).scavenge
+         0     0% 73.76%      0.07s  0.64%  runtime.(*pageAlloc).scavenge.func1
+         0     0% 73.76%      0.07s  0.64%  runtime.(*pageAlloc).scavengeOne
+         0     0% 73.76%      0.07s  0.64%  runtime.(*scavengerState).init.func2
+         0     0% 73.76%      0.07s  0.64%  runtime.(*scavengerState).run
+         0     0% 73.76%      0.09s  0.83%  runtime.(*timers).check
+         0     0% 73.76%      0.19s  1.74%  runtime.(*unwinder).next
+         0     0% 73.76%      0.07s  0.64%  runtime.bgscavenge
+         0     0% 73.76%      0.17s  1.56%  runtime.bgsweep
+         0     0% 73.76%      0.17s  1.56%  runtime.chansend1
+         0     0% 73.76%      0.20s  1.83%  runtime.convTstring
+         0     0% 73.76%      0.16s  1.47%  runtime.copystack
+         0     0% 73.76%      1.01s  9.27%  runtime.deductAssistCredit
+         0     0% 73.76%      0.07s  0.64%  runtime.entersyscall
+         0     0% 73.76%      0.06s  0.55%  runtime.exitsyscallNoP
+         0     0% 73.76%      0.11s  1.01%  runtime.forEachP (inline)
+         0     0% 73.76%      0.08s  0.73%  runtime.futexsleep
+         0     0% 73.76%      0.22s  2.02%  runtime.futexwakeup
+         0     0% 73.76%      1.01s  9.27%  runtime.gcAssistAlloc
+         0     0% 73.76%      0.89s  8.17%  runtime.gcAssistAlloc.func2
+         0     0% 73.76%      0.89s  8.17%  runtime.gcAssistAlloc1
+         0     0% 73.76%      0.84s  7.71%  runtime.gcBgMarkWorker
+         0     0% 73.76%      0.73s  6.70%  runtime.gcBgMarkWorker.func2
+         0     0% 73.76%      0.72s  6.61%  runtime.gcDrainMarkWorkerFractional (inline)
+         0     0% 73.76%      0.22s  2.02%  runtime.gcMarkDone
+         0     0% 73.76%      0.11s  1.01%  runtime.gcMarkDone.forEachP.func5
+         0     0% 73.76%      0.07s  0.64%  runtime.gcMarkTermination
+         0     0% 73.76%      0.13s  1.19%  runtime.gcStart
+         0     0% 73.76%      0.06s  0.55%  runtime.gcstopm
+         0     0% 73.76%      0.07s  0.64%  runtime.goexit0
+         0     0% 73.76%      0.22s  2.02%  runtime.gopreempt_m (inline)
+         0     0% 73.76%      0.10s  0.92%  runtime.goready (inline)
+         0     0% 73.76%      0.37s  3.39%  runtime.goschedImpl
+         0     0% 73.76%      0.15s  1.38%  runtime.gosched_m
+         0     0% 73.76%      0.23s  2.11%  runtime.lock (inline)
+         0     0% 73.76%      0.23s  2.11%  runtime.lockWithRank (inline)
+         0     0% 73.76%      0.29s  2.66%  runtime.makechan
+         0     0% 73.76%      0.06s  0.55%  runtime.makemap
+         0     0% 73.76%      0.55s  5.05%  runtime.makeslice
+         0     0% 73.76%      0.36s  3.30%  runtime.mallocgcLarge
+         0     0% 73.76%      0.08s  0.73%  runtime.mapIterStart
+         0     0% 73.76%      0.06s  0.55%  runtime.mapdelete_faststr
+         0     0% 73.76%      0.44s  4.04%  runtime.markroot.func1
+         0     0% 73.76%      0.26s  2.39%  runtime.markrootBlock
+         0     0% 73.76%      0.61s  5.60%  runtime.mcall
+         0     0% 73.76%      0.08s  0.73%  runtime.memclrNoHeapPointersChunked
+         0     0% 73.76%      0.22s  2.02%  runtime.morestack
+         0     0% 73.76%      0.08s  0.73%  runtime.netpollclose
+         0     0% 73.76%      0.06s  0.55%  runtime.netpollopen
+         0     0% 73.76%      0.13s  1.19%  runtime.newproc
+         0     0% 73.76%      0.13s  1.19%  runtime.newproc.func1
+         0     0% 73.76%      0.19s  1.74%  runtime.notewakeup
+         0     0% 73.76%      0.33s  3.03%  runtime.park_m
+         0     0% 73.76%      0.11s  1.01%  runtime.pcdatavalue
+         0     0% 73.76%      0.12s  1.10%  runtime.preemptM (inline)
+         0     0% 73.76%      0.12s  1.10%  runtime.preemptall
+         0     0% 73.76%      0.12s  1.10%  runtime.preemptone
+         0     0% 73.76%      0.06s  0.55%  runtime.procyield (inline)
+         0     0% 73.76%      0.10s  0.92%  runtime.ready
+         0     0% 73.76%      0.07s  0.64%  runtime.runSafePointFn
+         0     0% 73.76%      0.39s  3.58%  runtime.scanstack
+         0     0% 73.76%      0.09s  0.83%  runtime.send.goready.func1
+         0     0% 73.76%      0.07s  0.64%  runtime.startTheWorldWithSema
+         0     0% 73.76%      0.07s  0.64%  runtime.stopTheWorldWithSema
+         0     0% 73.76%      0.08s  0.73%  runtime.stopm
+         0     0% 73.76%      0.06s  0.55%  runtime.sysUnused (inline)
+         0     0% 73.76%      0.06s  0.55%  runtime.sysUnusedOS
+         0     0% 73.76%      0.19s  1.74%  runtime.unlockWithRank (inline)
+         0     0% 73.76%      0.08s  0.73%  runtime.wbBufFlush
+         0     0% 73.76%      0.08s  0.73%  runtime.wbBufFlush.func1
+         0     0% 73.76%      0.19s  1.74%  sync.(*Mutex).Lock (inline)
+         0     0% 73.76%      0.08s  0.73%  sync.(*Mutex).Unlock
+         0     0% 73.76%      0.14s  1.28%  syscall.RawSyscall
+         0     0% 73.76%         3s 27.52%  syscall.RawSyscall6
+         0     0% 73.76%      0.32s  2.94%  syscall.Read (inline)
+         0     0% 73.76%      0.06s  0.55%  syscall.SetsockoptInt (inline)
+         0     0% 73.76%      0.11s  1.01%  syscall.Socket
+         0     0% 73.76%      2.90s 26.61%  syscall.Syscall
+         0     0% 73.76%      0.06s  0.55%  syscall.Syscall6
+         0     0% 73.76%      1.40s 12.84%  syscall.Write (inline)
+         0     0% 73.76%      0.80s  7.34%  syscall.connect
+         0     0% 73.76%      0.32s  2.94%  syscall.read
+         0     0% 73.76%      0.06s  0.55%  syscall.setsockopt
+         0     0% 73.76%      0.11s  1.01%  syscall.socket
+         0     0% 73.76%      1.40s 12.84%  syscall.write

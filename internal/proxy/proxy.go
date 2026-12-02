@@ -14,7 +14,7 @@ type Proxy struct {
 	handler  *httputil.ReverseProxy
 }
 
-// New creates a reverse proxy for one upstream URL.
+// Share idle connections across reverse proxy handlers.
 var upstreamTransport = func() *http.Transport {
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	transport.MaxIdleConns = 256
@@ -43,6 +43,7 @@ func (p *responseBufferPool) Put(buffer []byte) {
 
 var responseBuffers responseBufferPool
 
+// New creates a reverse proxy for one upstream URL.
 func New(upstreamURL string) (*Proxy, error) {
 	upstream, err := url.Parse(upstreamURL)
 	if err != nil {

@@ -28,7 +28,6 @@ Planned:
 - Prometheus metrics
 - Kubernetes deployment manifests
 - Terraform-managed deployment
-- Reproducible benchmark comparison with Nginx
 
 ## Architecture
 
@@ -56,7 +55,7 @@ Reverse proxy
 Upstream service
 ```
 
-Each stage is implemented as a small, testable component. Route configuration supports either a single upstream URL or a pool of weighted upstreams.
+Routes support a single origin or a weighted origin pool. Each reverse proxy handler shares an HTTP transport with idle limits of 64 connections per host and 256 in total. A shared pool reuses 32 KiB response-copy buffers.
 
 ## Project Layout
 
@@ -149,11 +148,20 @@ The work is organized into incremental phases:
 6. Kubernetes and Terraform deployment
 7. Benchmarking and performance analysis
 
-The private `plan.md` file contains the detailed implementation checklist and quality requirements used during development.
-
 ## Benchmarking
 
-Benchmark results have not been published yet. The planned benchmark will compare throughput and latency percentiles against Nginx using documented hardware, software versions, workload, and commands.
+Phase 3 used separate load generator, proxy and upstream processes over plaintext loopback HTTP/1.1. Each 1 KiB condition ran five times after a 1 s warm-up and measured a 4 s request window.
+
+| Clients | Median throughput before → after | Median p95 before → after | Median p99 before → after |
+| ---: | ---: | ---: | ---: |
+| 16 | 21,192 → 40,442 req/s | 1.65 → 0.91 ms | 2.59 → 1.50 ms |
+| 64 | 17,026 → 43,501 req/s | 7.46 → 3.38 ms | 9.95 → 5.16 ms |
+
+At 64 clients, the combined changes reduced process-wide allocation volume from 47,706 to 7,283 bytes per successful request. Median sampled peak RSS rose from 16.91 to 17.52 MiB. Buffer reuse alone raised p99 to 11.28 ms at that load. These results describe short local trials without TLS or off-host traffic.
+
+Per-client rate limits and circuit-breaker state live in the process. Health checks and breakers influence routing decisions. The proxy cannot guarantee upstream availability, retry safety or successful delivery.
+
+[Benchmark index](benchmark/README.md) · [Phase 3 methods and raw results](benchmark/end-to-end/phase3/README.md) · [Comparative plot](benchmark/end-to-end/phase3/comparison.png)
 
 ## Original Project Sketch
 
