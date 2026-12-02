@@ -1,0 +1,56 @@
+File: combined
+Build ID: a8c6d3479f6099a7167ecb9d903fb3bdea9aa3d6
+Type: alloc_space
+Time: 2026-12-02 16:32:40 EST
+Showing nodes accounting for 2769.77MB, 97.90% of 2829.18MB total
+Dropped 55 nodes (cum <= 14.15MB)
+      flat  flat%   sum%        cum   cum%
+  440.11MB 15.56% 15.56%   452.61MB 16.00%  net/textproto.readMIMEHeader
+  327.59MB 11.58% 27.13%   327.59MB 11.58%  net/http.Header.Clone (inline)
+  147.54MB  5.22% 32.35%   147.54MB  5.22%  net/textproto.MIMEHeader.Add (inline)
+  138.51MB  4.90% 37.25%   138.51MB  4.90%  net/http.(*persistConn).roundTrip
+  132.52MB  4.68% 41.93%   181.02MB  6.40%  net/http.(*Transport).getConn
+  131.54MB  4.65% 46.58%   343.59MB 12.14%  net/http.(*Request).Clone
+  131.54MB  4.65% 51.23%   131.54MB  4.65%  net/http.(*Request).WithContext (inline)
+  125.53MB  4.44% 55.67%   125.53MB  4.44%  mime.ParseMediaType
+  118.02MB  4.17% 59.84%   548.63MB 19.39%  net/http.(*conn).readRequest
+  115.04MB  4.07% 63.90%   399.60MB 14.12%  net/http.readRequest
+  101.01MB  3.57% 67.47%   101.01MB  3.57%  context.(*cancelCtx).Done
+   96.51MB  3.41% 70.88%   459.57MB 16.24%  net/http.(*persistConn).readLoop
+   96.02MB  3.39% 74.28%    96.02MB  3.39%  context.(*cancelCtx).propagateCancel
+   93.51MB  3.31% 77.58%   189.52MB  6.70%  context.withCancel (inline)
+   84.01MB  2.97% 80.55%  1697.06MB 59.98%  net/http/httputil.(*ReverseProxy).ServeHTTP
+   60.01MB  2.12% 82.67%   340.06MB 12.02%  net/http.ReadResponse
+   59.51MB  2.10% 84.78%    59.51MB  2.10%  net/http.newTransferWriter
+   59.01MB  2.09% 86.86%    59.01MB  2.09%  net/http.cloneURL (inline)
+   56.01MB  1.98% 88.84%    56.01MB  1.98%  net/url.parse
+      43MB  1.52% 90.36%   583.06MB 20.61%  net/http.(*Transport).roundTrip
+   40.23MB  1.42% 91.78%    40.23MB  1.42%  github.com/pkz074/goproxy/internal/proxy.(*responseBufferPool).Get
+   28.50MB  1.01% 92.79%       41MB  1.45%  net/http.readTransfer
+   27.50MB  0.97% 93.76%    27.50MB  0.97%  net.(*conn).Read
+   24.50MB  0.87% 94.63%    85.01MB  3.00%  net/http.(*Request).write
+      24MB  0.85% 95.48%       24MB  0.85%  context.WithValue
+      21MB  0.74% 96.22%       21MB  0.74%  container/list.(*List).insertValue (inline)
+      15MB  0.53% 96.75%       15MB  0.53%  net/http.(*Transport).prepareTransportCancel
+   14.50MB  0.51% 97.26%    14.50MB  0.51%  net/textproto.(*Reader).ReadLine (inline)
+      10MB  0.35% 97.62%    71.50MB  2.53%  context.WithCancel
+       8MB  0.28% 97.90%   136.02MB  4.81%  context.WithCancelCause
+         0     0% 97.90%       21MB  0.74%  container/list.(*List).PushFront (inline)
+         0     0% 97.90%  1697.06MB 59.98%  github.com/pkz074/goproxy/internal/proxy.(*Proxy).ServeHTTP
+         0     0% 97.90%   583.06MB 20.61%  net/http.(*Transport).RoundTrip
+         0     0% 97.90%    21.50MB  0.76%  net/http.(*Transport).tryPutIdleConn
+         0     0% 97.90%  2254.07MB 79.67%  net/http.(*conn).serve
+         0     0% 97.90%       21MB  0.74%  net/http.(*connLRU).add
+         0     0% 97.90%    27.50MB  0.97%  net/http.(*connReader).backgroundRead
+         0     0% 97.90%    21.50MB  0.76%  net/http.(*persistConn).readLoop.func2
+         0     0% 97.90%   340.06MB 12.02%  net/http.(*persistConn).readResponse
+         0     0% 97.90%    85.01MB  3.00%  net/http.(*persistConn).writeLoop
+         0     0% 97.90%   174.55MB  6.17%  net/http.(*response).WriteHeader
+         0     0% 97.90%   147.54MB  5.22%  net/http.Header.Add (inline)
+         0     0% 97.90%  1697.94MB 60.02%  net/http.serverHandler.ServeHTTP
+         0     0% 97.90%       24MB  0.85%  net/http/httptrace.WithClientTrace
+         0     0% 97.90%    40.23MB  1.42%  net/http/httputil.(*ReverseProxy).copyResponse
+         0     0% 97.90%   125.53MB  4.44%  net/http/httputil.(*ReverseProxy).flushInterval
+         0     0% 97.90%   147.54MB  5.22%  net/http/httputil.copyHeader
+         0     0% 97.90%   452.61MB 16.00%  net/textproto.(*Reader).ReadMIMEHeader (inline)
+         0     0% 97.90%    56.01MB  1.98%  net/url.ParseRequestURI

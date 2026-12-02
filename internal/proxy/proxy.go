@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httputil"
 	"net/url"
+	"sync"
 )
 
 // Proxy forwards HTTP requests to a single upstream service.
@@ -12,6 +13,35 @@ type Proxy struct {
 	upstream *url.URL
 	handler  *httputil.ReverseProxy
 }
+
+// Share idle connections across reverse proxy handlers.
+var upstreamTransport = func() *http.Transport {
+	transport := http.DefaultTransport.(*http.Transport).Clone()
+	transport.MaxIdleConns = 256
+	transport.MaxIdleConnsPerHost = 64
+	return transport
+}()
+
+const responseBufferSize = 32 * 1024
+
+type responseBufferPool struct {
+	buffers sync.Pool
+}
+
+func (p *responseBufferPool) Get() []byte {
+	if buffer := p.buffers.Get(); buffer != nil {
+		return buffer.(*[responseBufferSize]byte)[:]
+	}
+	return make([]byte, responseBufferSize)
+}
+
+func (p *responseBufferPool) Put(buffer []byte) {
+	if cap(buffer) == responseBufferSize {
+		p.buffers.Put((*[responseBufferSize]byte)(buffer[:responseBufferSize]))
+	}
+}
+
+var responseBuffers responseBufferPool
 
 // New creates a reverse proxy for one upstream URL.
 func New(upstreamURL string) (*Proxy, error) {
@@ -28,6 +58,8 @@ func New(upstreamURL string) (*Proxy, error) {
 		return nil, errors.New("upstream URL must include a host")
 	}
 	handler := &httputil.ReverseProxy{
+		Transport:  upstreamTransport,
+		BufferPool: &responseBuffers,
 		Rewrite: func(preq *httputil.ProxyRequest) {
 			preq.SetURL(upstream)
 			preq.Out.Host = upstream.Host

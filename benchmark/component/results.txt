@@ -1,0 +1,28 @@
+481b44a887d966f9bbe6c9b965c8f1fb3144a9a3
+go version go1.26.3 linux/amd64
+goos: linux
+goarch: amd64
+pkg: github.com/pkz074/goproxy/benchmark
+cpu: AMD EPYC 9V45 96-Core Processor                
+BenchmarkHTTP/Direct           	   71348	     12961 ns/op	    6065 B/op	      72 allocs/op
+BenchmarkHTTP/Direct           	   70944	     12013 ns/op	    6065 B/op	      72 allocs/op
+BenchmarkHTTP/Direct           	   73662	     12986 ns/op	    6065 B/op	      72 allocs/op
+BenchmarkHTTP/Direct           	   72902	     12245 ns/op	    6065 B/op	      72 allocs/op
+BenchmarkHTTP/Direct           	   71552	     12693 ns/op	    6065 B/op	      72 allocs/op
+BenchmarkHTTP/Direct-4         	  109827	      7443 ns/op	    6082 B/op	      71 allocs/op
+BenchmarkHTTP/Direct-4         	  128175	      8348 ns/op	    6070 B/op	      71 allocs/op
+BenchmarkHTTP/Direct-4         	  125878	      8278 ns/op	    6081 B/op	      71 allocs/op
+BenchmarkHTTP/Direct-4         	  135282	      7597 ns/op	    6082 B/op	      71 allocs/op
+BenchmarkHTTP/Direct-4         	  101377	      9182 ns/op	    6070 B/op	      71 allocs/op
+BenchmarkHTTP/Proxy            	   29857	     29628 ns/op	   45765 B/op	     150 allocs/op
+BenchmarkHTTP/Proxy            	   29197	     33453 ns/op	   45766 B/op	     150 allocs/op
+BenchmarkHTTP/Proxy            	   27568	     33769 ns/op	   45766 B/op	     150 allocs/op
+BenchmarkHTTP/Proxy            	   28279	     33544 ns/op	   45766 B/op	     150 allocs/op
+BenchmarkHTTP/Proxy            	   29556	     31794 ns/op	   45765 B/op	     150 allocs/op
+BenchmarkHTTP/Proxy-4          	   32341	     31238 ns/op	   48746 B/op	     164 allocs/op
+BenchmarkHTTP/Proxy-4          	   37628	     24443 ns/op	   48649 B/op	     162 allocs/op
+BenchmarkHTTP/Proxy-4          	   31447	     31625 ns/op	   48722 B/op	     164 allocs/op
+BenchmarkHTTP/Proxy-4          	   30313	     31822 ns/op	   48756 B/op	     164 allocs/op
+BenchmarkHTTP/Proxy-4          	   28821	     30434 ns/op	   48763 B/op	     164 allocs/op
+PASS
+ok  	github.com/pkz074/goproxy/benchmark	24.411s

@@ -1,0 +1,58 @@
+File: http-driver
+Build ID: 6c087c79ab40b7a35a5a0aa25b2751c48af1b80f
+Type: alloc_space
+Time: 2026-12-02 16:10:53 EST
+Showing nodes accounting for 10613.61MB, 97.11% of 10929.74MB total
+Dropped 99 nodes (cum <= 54.65MB)
+      flat  flat%   sum%        cum   cum%
+ 7773.95MB 71.13% 71.13%  7773.95MB 71.13%  net/http/httputil.(*ReverseProxy).copyBuffer
+  579.21MB  5.30% 76.43%   579.21MB  5.30%  bufio.NewWriterSize (inline)
+  550.11MB  5.03% 81.46%   550.11MB  5.03%  bufio.NewReaderSize (inline)
+  240.56MB  2.20% 83.66%   245.56MB  2.25%  net/textproto.readMIMEHeader
+  213.56MB  1.95% 85.61%   213.56MB  1.95%  net/http.Header.Clone (inline)
+  130.52MB  1.19% 86.81%  1486.85MB 13.60%  net/http.(*Transport).dialConn
+  115.52MB  1.06% 87.87%   133.52MB  1.22%  context.(*cancelCtx).propagateCancel
+   96.01MB  0.88% 88.74%    96.01MB  0.88%  context.(*cancelCtx).Done
+   88.03MB  0.81% 89.55%    88.03MB  0.81%  net/textproto.MIMEHeader.Add (inline)
+   87.52MB   0.8% 90.35%    87.52MB   0.8%  mime.ParseMediaType
+   84.53MB  0.77% 91.12%    84.53MB  0.77%  net/http.(*Request).WithContext (inline)
+   83.51MB  0.76% 91.89%   111.01MB  1.02%  net/http.(*Transport).getConn
+   76.02MB   0.7% 92.58%   237.06MB  2.17%  net/http.readRequest
+   70.51MB  0.65% 93.23%   264.54MB  2.42%  net/http.(*persistConn).readLoop
+   69.52MB  0.64% 93.86%   199.05MB  1.82%  net/http.(*Request).Clone
+   69.51MB  0.64% 94.50%   338.08MB  3.09%  net/http.(*conn).readRequest
+   69.51MB  0.64% 95.14%    69.51MB  0.64%  net/http.(*persistConn).roundTrip
+   49.50MB  0.45% 95.59%   112.51MB  1.03%  context.withCancel (inline)
+   36.50MB  0.33% 95.92%  8750.15MB 80.06%  net/http/httputil.(*ReverseProxy).ServeHTTP
+   33.50MB  0.31% 96.23%   182.53MB  1.67%  net/http.ReadResponse
+   28.51MB  0.26% 96.49%   232.53MB  2.13%  net.(*Dialer).DialContext
+   24.50MB  0.22% 96.71%    79.51MB  0.73%  context.WithDeadlineCause
+   19.50MB  0.18% 96.89%   333.04MB  3.05%  net/http.(*Transport).roundTrip
+      18MB  0.16% 97.06%    55.51MB  0.51%  net/http.(*Request).write
+    3.50MB 0.032% 97.09%    79.51MB  0.73%  context.WithCancelCause
+       2MB 0.018% 97.11%    81.51MB  0.75%  net.(*Dialer).dialCtx
+         0     0% 97.11%    79.51MB  0.73%  context.WithDeadline (inline)
+         0     0% 97.11%  8750.15MB 80.06%  github.com/pkz074/goproxy/internal/proxy.(*Proxy).ServeHTTP
+         0     0% 97.11%    72.01MB  0.66%  net.(*netFD).dial
+         0     0% 97.11%   102.51MB  0.94%  net.(*sysDialer).dialParallel
+         0     0% 97.11%   102.51MB  0.94%  net.(*sysDialer).dialSerial
+         0     0% 97.11%    86.01MB  0.79%  net.(*sysDialer).dialSingle
+         0     0% 97.11%    86.01MB  0.79%  net.(*sysDialer).dialTCP
+         0     0% 97.11%    86.01MB  0.79%  net.(*sysDialer).doDialTCP (inline)
+         0     0% 97.11%    86.01MB  0.79%  net.(*sysDialer).doDialTCPProto
+         0     0% 97.11%    85.01MB  0.78%  net.internetSocket
+         0     0% 97.11%    85.01MB  0.78%  net.socket
+         0     0% 97.11%   333.04MB  3.05%  net/http.(*Transport).RoundTrip
+         0     0% 97.11%   232.53MB  2.13%  net/http.(*Transport).dial
+         0     0% 97.11%  1492.85MB 13.66%  net/http.(*Transport).dialConnFor
+         0     0% 97.11%  1492.85MB 13.66%  net/http.(*Transport).startDialConnForLocked.func1
+         0     0% 97.11%  9099.94MB 83.26%  net/http.(*conn).serve
+         0     0% 97.11%   182.53MB  1.67%  net/http.(*persistConn).readResponse
+         0     0% 97.11%    55.51MB  0.51%  net/http.(*persistConn).writeLoop
+         0     0% 97.11%   116.03MB  1.06%  net/http.(*response).WriteHeader
+         0     0% 97.11%    88.03MB  0.81%  net/http.Header.Add (inline)
+         0     0% 97.11%  8753.86MB 80.09%  net/http.serverHandler.ServeHTTP
+         0     0% 97.11%  7773.95MB 71.13%  net/http/httputil.(*ReverseProxy).copyResponse
+         0     0% 97.11%    87.52MB   0.8%  net/http/httputil.(*ReverseProxy).flushInterval
+         0     0% 97.11%    88.03MB  0.81%  net/http/httputil.copyHeader
+         0     0% 97.11%   245.56MB  2.25%  net/textproto.(*Reader).ReadMIMEHeader (inline)
